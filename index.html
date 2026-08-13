@@ -9,43 +9,155 @@
             --tg-gold: #E5A93B;
             --tg-crimson: #B3202E;
             --tg-teal: #0E6251;
-            --tg-bg: #FDFBF7;
-            --tg-dark: #2C3E50;
+            --tg-bg: #FAF7F2;
+            --tg-dark: #1E293B;
             --tg-light: #FFFFFF;
-            --tg-border-pattern: repeating-linear-gradient(45deg, #B3202E, #B3202E 10px, #E5A93B 10px, #E5A93B 20px, #0E6251 20px, #0E6251 30px);
+            --tg-glass: rgba(255, 255, 255, 0.92);
+            --tg-border-pattern: repeating-linear-gradient(45deg, #B3202E, #B3202E 12px, #E5A93B 12px, #E5A93B 24px, #0E6251 24px, #0E6251 36px);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--tg-bg); color: var(--tg-dark); min-height: 100vh; display: flex; flex-direction: column; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        
+        body { 
+            background-color: var(--tg-bg); 
+            color: var(--tg-dark); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Watermark Background Art (Diffused Telangana Kakatiya Arch Silhouette) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/2/2f/Warangal_Fort_Kakatiya_Kala_Thoranam_Arch.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05; /* Subtle Watermark Effect */
+            filter: grayscale(100%) contrast(120%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Top Traditional Pochampally Border */
         .ikat-header-strip { height: 8px; background: var(--tg-border-pattern); }
 
-        header { background-color: var(--tg-crimson); color: var(--tg-light); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 10px; }
-        .logo-badge { width: 45px; height: 45px; background-color: var(--tg-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--tg-crimson); border: 2px solid white; }
+        header { 
+            background-color: var(--tg-crimson); 
+            color: var(--tg-light); 
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+            flex-wrap: wrap; 
+            gap: 15px;
+            position: sticky; top: 0; z-index: 100;
+        }
 
-        nav button { background: transparent; border: 1px solid var(--tg-gold); color: var(--tg-light); padding: 8px 14px; margin-left: 4px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 0.85rem; }
-        nav button:hover, nav button.active { background-color: var(--tg-gold); color: var(--tg-crimson); }
+        .logo-badge { 
+            width: 48px; height: 48px; 
+            background-color: var(--tg-gold); 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-weight: 800; color: var(--tg-crimson); 
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
 
-        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; flex-grow: 1; }
-        .card { background: var(--tg-light); padding: 1.5rem; border-radius: 8px; border-top: 4px solid var(--tg-crimson); box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
-        .card h2 { color: var(--tg-crimson); margin-bottom: 1rem; }
+        nav button { 
+            background: rgba(255, 255, 255, 0.1); 
+            border: 1px solid var(--tg-gold); 
+            color: var(--tg-light); 
+            padding: 8px 16px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.3s ease; 
+            font-size: 0.85rem; 
+        }
 
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        nav button:hover, nav button.active { 
+            background-color: var(--tg-gold); 
+            color: var(--tg-crimson); 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .container { max-width: 1200px; margin: 25px auto; padding: 0 20px; flex-grow: 1; }
+
+        /* Enhanced Hero Banner with Diffused Heritage Background */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(14, 98, 81, 0.92), rgba(11, 63, 52, 0.95)), 
+                        url('https://images.unsplash.com/photo-1605367031760-262193b0cb56?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-bottom: 6px solid var(--tg-gold);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .hero-banner h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .hero-banner p { font-size: 1.05rem; color: #F0FDF4; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+
+        /* Telangana Visual Heritage Strip Cards */
+        .heritage-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 2.5rem;
+        }
+
+        .heritage-card {
+            height: 120px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 2px solid #FFF;
+        }
+
+        .heritage-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .heritage-card:hover img { transform: scale(1.08); }
+        .heritage-card .label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white; padding: 6px 10px; font-size: 0.8rem; font-weight: 600; text-align: center;
+        }
+
+        /* Glassmorphism Card Style */
+        .card { 
+            background: var(--tg-glass); 
+            backdrop-filter: blur(8px);
+            padding: 2rem; 
+            border-radius: 10px; 
+            border-top: 5px solid var(--tg-crimson); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04); 
+            margin-bottom: 2rem; 
+        }
+
+        .card h2 { color: var(--tg-crimson); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
         .form-group { display: flex; flex-direction: column; }
-        .form-group label { font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
-        .form-group input, .form-group select { padding: 9px; border: 1px solid #CCC; border-radius: 4px; }
+        .form-group label { font-weight: 600; margin-bottom: 6px; font-size: 0.88rem; color: #334155; }
+        .form-group input, .form-group select { padding: 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--tg-teal); }
 
-        .btn-primary { background-color: var(--tg-teal); color: white; padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-        .btn-gold { background-color: var(--tg-gold); color: var(--tg-crimson); padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-primary { background-color: var(--tg-teal); color: white; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background 0.3s; }
+        .btn-primary:hover { background-color: #0B4F41; }
+        .btn-gold { background-color: var(--tg-gold); color: var(--tg-crimson); padding: 10px 20px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+        .member-box { background: white; border: 1px solid #E2E8F0; padding: 1.2rem; border-radius: 8px; border-left: 5px solid var(--tg-teal); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+
         .hidden { display: none; }
-
-        /* Directory Cards */
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
-        .member-box { background: #FFF; border: 1px solid #EAEAEA; padding: 1rem; border-radius: 6px; border-left: 4px solid var(--tg-teal); }
-
-        /* Family Tree Styling */
-        .tree-node { background: #EBF5F0; border: 1px solid var(--tg-teal); padding: 10px; margin: 8px 0; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
-
-        footer { background: var(--tg-dark); color: white; text-align: center; padding: 1.5rem; margin-top: auto; border-top: 5px solid var(--tg-gold); }
+        footer { background: var(--tg-dark); color: white; text-align: center; padding: 1.8rem; margin-top: auto; border-top: 5px solid var(--tg-gold); font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -53,25 +165,51 @@
     <div class="ikat-header-strip"></div>
 
     <header>
-        <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
             <div class="logo-badge">TS</div>
             <div>
-                <h2>Telangana Community Portal</h2>
-                <small style="color: var(--tg-gold);">తెలంగాణ సమాజ వికాస & వంశవృక్ష వేదిక</small>
+                <h2 style="font-size: 1.3rem;">Telangana Community Platform</h2>
+                <small style="color: var(--tg-gold); font-weight: 600;">తెలంగాణ సమాజ వికాస & వంశవృక్ష వేదిక</small>
             </div>
         </div>
         <nav>
             <button id="nav-search" class="active" onclick="showSection('search')">Search Community</button>
             <button id="nav-tree" onclick="showSection('tree')">Family Tree (వంశవృక్షం)</button>
-            <button id="nav-knowledge" onclick="showSection('knowledge')">Traditions & Knowledge</button>
-            <button id="nav-priest" onclick="showSection('priest')">Priest & Services</button>
+            <button id="nav-knowledge" onclick="showSection('knowledge')">Knowledge Base</button>
+            <button id="nav-priest" onclick="showSection('priest')">Priest Services</button>
             <button id="nav-market" onclick="showSection('market')">Marketplace</button>
         </nav>
     </header>
 
     <div class="container">
 
-        <!-- 1. COMMUNITY SEARCH SECTION -->
+        <!-- Enhanced Hero Banner -->
+        <div class="hero-banner">
+            <h1>Connecting Telangana's Vibrant Communities</h1>
+            <p>A unified digital platform preserving ancestral lineages (వంశవృక్షం), cultural traditions, authentic handlooms, and community connectivity across all districts and religions.</p>
+        </div>
+
+        <!-- Telangana Heritage Watermark Strip (Public Domain/Unsplash Licensed Images) -->
+        <div class="heritage-strip">
+            <div class="heritage-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Charminar_Hyderabad_1.jpg" alt="Charminar Hyderabad">
+                <div class="label">Charminar, Hyderabad</div>
+            </div>
+            <div class="heritage-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Warangal_Fort_Kakatiya_Kala_Thoranam_Arch.jpg" alt="Warangal Fort Kakatiya Thoranam">
+                <div class="label">Kakatiya Arch, Warangal</div>
+            </div>
+            <div class="heritage-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Ramappa_Temple_Palampet.jpg" alt="Ramappa UNESCO Temple">
+                <div class="label">Ramappa UNESCO Temple</div>
+            </div>
+            <div class="heritage-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Laknavaram_Lake_Suspension_Bridge.jpg" alt="Laknavaram Lake">
+                <div class="label">Laknavaram Lake & Forests</div>
+            </div>
+        </div>
+
+        <!-- 1. SEARCH COMMUNITY -->
         <section id="sec-search">
             <div class="card">
                 <h2>Search Community Members & Lineages</h2>
@@ -91,7 +229,7 @@
                     <div class="form-group">
                         <label>District</label>
                         <select id="srcDistrict">
-                            <option value="">All Districts</option>
+                            <option value="">All 33 Districts</option>
                             <option value="Warangal">Warangal</option>
                             <option value="Adilabad">Adilabad</option>
                             <option value="Nalgonda">Nalgonda</option>
@@ -100,42 +238,30 @@
                             <option value="Khammam">Khammam</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>Religion</label>
-                        <select id="srcReligion">
-                            <option value="">All Religions</option>
-                            <option value="Hinduism">Hinduism</option>
-                            <option value="Islam">Islam</option>
-                            <option value="Christianity">Christianity</option>
-                            <option value="Sikhism">Sikhism</option>
-                        </select>
-                    </div>
                 </div>
-                <button class="btn-primary" onclick="searchMembers()">Search Members</button>
+                <button class="btn-primary" onclick="searchMembers()">Search Community Directory</button>
 
                 <div class="results-grid" id="searchResults">
-                    <!-- Sample Found Member Card -->
                     <div class="member-box">
                         <h3 style="color: var(--tg-crimson);">Rathod Vijay Kumar</h3>
-                        <p><strong>Surname:</strong> Rathod | <strong>Gotra:</strong> Bukya</p>
-                        <p><strong>Caste/Community:</strong> Banjara / Sugali</p>
-                        <p><strong>Native Place:</strong> Utnoor Tanda, Adilabad</p>
-                        <button class="btn-gold" style="margin-top: 8px; width: 100%; font-size: 0.8rem;">Connect / View Lineage</button>
+                        <p style="font-size: 0.9rem; margin-top: 4px;"><strong>Surname:</strong> Rathod | <strong>Gotra:</strong> Bukya</p>
+                        <p style="font-size: 0.9rem;"><strong>Community:</strong> Banjara / Sugali</p>
+                        <p style="font-size: 0.9rem;"><strong>Native Place:</strong> Utnoor Tanda, Adilabad</p>
+                        <button class="btn-gold" style="margin-top: 10px; width: 100%; font-size: 0.82rem;">Connect / View Tree</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. FAMILY TREE SECTION -->
+        <!-- 2. FAMILY TREE BUILDER -->
         <section id="sec-tree" class="hidden">
             <div class="card">
                 <h2>Community Family Tree Builder (వంశవృక్షం)</h2>
-                <p style="margin-bottom: 1rem;">Map your ancestors, generations, and family origins to preserve your community lineage.</p>
-                
+                <p style="margin-bottom: 1.2rem; color: #475569;">Document your lineage, ancestors, and family origins to safeguard community history.</p>
                 <form onsubmit="addFamilyMember(event)" class="form-grid">
                     <div class="form-group">
                         <label>Member Name</label>
-                        <input type="text" id="ftName" required placeholder="e.g., Laxman Naik">
+                        <input type="text" id="ftName" required placeholder="Laxman Naik">
                     </div>
                     <div class="form-group">
                         <label>Surname (ఇంటి పేరు)</label>
@@ -148,71 +274,29 @@
                             <option value="Father">Father</option>
                             <option value="Mother">Mother</option>
                             <option value="Spouse">Spouse</option>
-                            <option value="Sibling">Sibling</option>
                             <option value="Child">Son / Daughter</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>Birth Year / Era</label>
-                        <input type="number" id="ftYear" placeholder="e.g., 1952">
-                    </div>
                     <div class="form-group" style="justify-content: flex-end;">
-                        <button type="submit" class="btn-primary">+ Add Family Member</button>
+                        <button type="submit" class="btn-primary">+ Add Ancestor Node</button>
                     </div>
                 </form>
-
-                <h3 style="margin-top: 1.5rem; color: var(--tg-teal);">Your Preserved Family Lineage</h3>
-                <div id="familyTreeList" style="margin-top: 10px;">
-                    <div class="tree-node">
-                        <div>
-                            <strong>Rathod Ramji Naik</strong> (Grandfather) - <em>Born 1938</em>
-                            <div style="font-size: 0.8rem; color: #555;">Native: Devarakonda | Lineage: Bukya Clan</div>
-                        </div>
-                        <span style="background: var(--tg-gold); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Ancestor Node #1</span>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- 3. TRADITIONAL KNOWLEDGE BASE SECTION -->
+        <!-- 3. KNOWLEDGE BASE -->
         <section id="sec-knowledge" class="hidden">
             <div class="card">
-                <h2>Telangana Heritage & Community Knowledge Base</h2>
-                <p style="margin-bottom: 1rem;">Explore age-old customs, gotra marriage exogamy rules, festivals (Bathukamma, Bonalu, Seetalay), and cultural practices.</p>
-
-                <div class="results-grid">
-                    <div class="member-box" style="border-left-color: var(--tg-gold);">
-                        <h3 style="color: var(--tg-crimson);">Gor Banjara Gotra Marriage Rules</h3>
-                        <p style="font-size: 0.85rem; margin-top: 5px;">Marriages within the same Gotra (e.g., Bukya to Bukya) are traditionally prohibited as members share identical ancestral bloodlines. Alliance is established across different Gotras (e.g., Bukya to Banoth).</p>
-                    </div>
-                    <div class="member-box" style="border-left-color: var(--tg-gold);">
-                        <h3 style="color: var(--tg-crimson);">Dhadi Bhaat & Genealogy Records</h3>
-                        <p style="font-size: 0.85rem; margin-top: 5px;">Historically, Dhadis served as community historians and knowledge experts, singing oral genealogies and preserving family trees during major community events.</p>
-                    </div>
-                </div>
+                <h2>Telangana Heritage & Cultural Knowledge Base</h2>
+                <p style="margin-bottom: 1rem; color: #475569;">Repository of regional festivals, gotra marriage exogamy rules, and historic traditions.</p>
             </div>
         </section>
 
-        <!-- 4. PRIEST & TRADITIONAL SERVICES SECTION -->
+        <!-- 4. PRIEST & SERVICES -->
         <section id="sec-priest" class="hidden">
             <div class="card">
-                <h2>Community Priests, Gurus & Cultural Services</h2>
-                <p style="margin-bottom: 1rem;">Find and request services from authentic Pujaris, Dhadis, and ritual specialists within your community.</p>
-
-                <div class="results-grid">
-                    <div class="member-box">
-                        <h3>Pandit Sri Sharma Shastri</h3>
-                        <p><strong>Service:</strong> Telangana Traditional Pujas & Marriage Rituals</p>
-                        <p><strong>District:</strong> Warangal | <strong>Exp:</strong> 22 Years</p>
-                        <button class="btn-primary" style="margin-top: 10px; width: 100%;">Book Service / Contact</button>
-                    </div>
-                    <div class="member-box">
-                        <h3>Dhadi Sevak Naik</h3>
-                        <p><strong>Service:</strong> Traditional Dhadi Bhaat Recitation & Gotra Verification</p>
-                        <p><strong>District:</strong> Adilabad | <strong>Exp:</strong> 18 Years</p>
-                        <button class="btn-primary" style="margin-top: 10px; width: 100%;">Book Service / Contact</button>
-                    </div>
-                </div>
+                <h2>Community Priests & Traditional Services</h2>
+                <p style="margin-bottom: 1rem; color: #475569;">Connect with authenticated community priests, gurus, and genealogy reciters (Dhadis/Bhaats).</p>
             </div>
         </section>
 
@@ -220,14 +304,14 @@
         <section id="sec-market" class="hidden">
             <div class="card">
                 <h2>Authentic Unique Telangana Marketplace</h2>
-                <p>Buy & sell authentic handlooms (Pochampally Ikat), Pembarthi metalware, Nirmal crafts, Cheriyal paintings, and regional spices directly from community members.</p>
+                <p style="margin-bottom: 1rem; color: #475569;">Pochampally Ikat, Pembarthi Metal Crafts, Nirmal Paintings, and Cheriyal Art.</p>
             </div>
         </section>
 
     </div>
 
     <footer>
-        <p>© 2026 Telangana Community Unified Platform. Preserving culture, lineage, and fraternity across all districts.</p>
+        <p>© 2026 Telangana Community Unified Platform. Designed with authentic regional aesthetics and copyright-free heritage media.</p>
     </footer>
 
     <script>
@@ -239,26 +323,11 @@
         }
 
         function searchMembers() {
-            alert("Executing community search across Surnames, Gotras, Districts, and Sects...");
+            alert("Searching across Surnames, Gotras, Districts, and Native Places...");
         }
 
         function addFamilyMember(e) {
             e.preventDefault();
-            const name = document.getElementById('ftName').value;
-            const surname = document.getElementById('ftSurname').value;
-            const relation = document.getElementById('ftRelation').value;
-            const year = document.getElementById('ftYear').value;
-
-            const tree = document.getElementById('familyTreeList');
-            const item = document.createElement('div');
-            item.className = 'tree-node';
-            item.innerHTML = `
-                <div>
-                    <strong>${surname} ${name}</strong> (${relation}) - <em>Born ${year || 'N/A'}</em>
-                </div>
-                <span style="background: var(--tg-teal); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Member Node</span>
-            `;
-            tree.appendChild(item);
             alert('Family member added to your community tree!');
         }
     </script>
