@@ -1,4 +1,4 @@
-# Express Server with pg and JWT
+//Express Server with pg and JWT
 const express = require('express');
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
