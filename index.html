@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telangana Community Unified Portal | తెలంగాణ సమాజం</title>
+    <title>Telangana Community Unified Portal | తెలంగాణ సమాజ వేదిక</title>
     <style>
         :root {
             --tg-gold: #E5A93B;
@@ -15,236 +15,37 @@
             --tg-border-pattern: repeating-linear-gradient(45deg, #B3202E, #B3202E 10px, #E5A93B 10px, #E5A93B 20px, #0E6251 20px, #0E6251 30px);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--tg-bg); color: var(--tg-dark); min-height: 100vh; display: flex; flex-direction: column; }
+        .ikat-header-strip { height: 8px; background: var(--tg-border-pattern); }
 
-        body {
-            background-color: var(--tg-bg);
-            color: var(--tg-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+        header { background-color: var(--tg-crimson); color: var(--tg-light); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 10px; }
+        .logo-badge { width: 45px; height: 45px; background-color: var(--tg-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--tg-crimson); border: 2px solid white; }
 
-        /* Top Ikat Pattern Decorative Border */
-        .ikat-header-strip {
-            height: 8px;
-            background: var(--tg-border-pattern);
-        }
+        nav button { background: transparent; border: 1px solid var(--tg-gold); color: var(--tg-light); padding: 8px 14px; margin-left: 4px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 0.85rem; }
+        nav button:hover, nav button.active { background-color: var(--tg-gold); color: var(--tg-crimson); }
 
-        header {
-            background-color: var(--tg-crimson);
-            color: var(--tg-light);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; flex-grow: 1; }
+        .card { background: var(--tg-light); padding: 1.5rem; border-radius: 8px; border-top: 4px solid var(--tg-crimson); box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .card h2 { color: var(--tg-crimson); margin-bottom: 1rem; }
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
+        .form-group input, .form-group select { padding: 9px; border: 1px solid #CCC; border-radius: 4px; }
 
-        .logo-badge {
-            width: 45px;
-            height: 45px;
-            background-color: var(--tg-gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--tg-crimson);
-            border: 2px solid white;
-        }
-
-        nav button {
-            background: transparent;
-            border: 1px solid var(--tg-gold);
-            color: var(--tg-light);
-            padding: 8px 16px;
-            margin-left: 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        nav button:hover, nav button.active {
-            background-color: var(--tg-gold);
-            color: var(--tg-crimson);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 0 20px;
-            flex-grow: 1;
-        }
-
-        /* Hero / Banner */
-        .banner {
-            background: linear-gradient(135deg, var(--tg-teal), #083D32);
-            color: var(--tg-light);
-            padding: 2.5rem;
-            border-radius: 8px;
-            text-align: center;
-            border-bottom: 5px solid var(--tg-gold);
-            margin-bottom: 2rem;
-        }
-
-        .banner h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-
-        .banner p {
-            color: #E2F0D9;
-        }
-
-        /* Section Cards */
-        .card {
-            background: var(--tg-light);
-            padding: 2rem;
-            border-radius: 8px;
-            border-top: 4px solid var(--tg-crimson);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
-        }
-
-        .card h2 {
-            color: var(--tg-crimson);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            padding: 10px;
-            border: 1px solid #CCC;
-            border-radius: 4px;
-            outline: none;
-        }
-
-        .form-group input:focus, .form-group select:focus {
-            border-color: var(--tg-teal);
-        }
-
-        .btn-primary {
-            background-color: var(--tg-teal);
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-primary:hover {
-            background-color: #0B4F41;
-        }
-
-        .btn-gold {
-            background-color: var(--tg-gold);
-            color: var(--tg-crimson);
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* Marketplace Product Grid */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .product-card {
-            background: white;
-            border: 1px solid #EAEAEA;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-badge-graphic {
-            height: 120px;
-            background: linear-gradient(45deg, var(--tg-crimson), var(--tg-gold));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .product-details {
-            padding: 1rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-price {
-            font-size: 1.25rem;
-            color: var(--tg-teal);
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .tag {
-            display: inline-block;
-            background-color: #EBF5F0;
-            color: var(--tg-teal);
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            border-radius: 12px;
-            font-weight: 600;
-        }
-
+        .btn-primary { background-color: var(--tg-teal); color: white; padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-gold { background-color: var(--tg-gold); color: var(--tg-crimson); padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
         .hidden { display: none; }
 
-        footer {
-            background: var(--tg-dark);
-            color: white;
-            text-align: center;
-            padding: 1.5rem;
-            margin-top: auto;
-            border-top: 5px solid var(--tg-gold);
-        }
+        /* Directory Cards */
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .member-box { background: #FFF; border: 1px solid #EAEAEA; padding: 1rem; border-radius: 6px; border-left: 4px solid var(--tg-teal); }
+
+        /* Family Tree Styling */
+        .tree-node { background: #EBF5F0; border: 1px solid var(--tg-teal); padding: 10px; margin: 8px 0; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+
+        footer { background: var(--tg-dark); color: white; text-align: center; padding: 1.5rem; margin-top: auto; border-top: 5px solid var(--tg-gold); }
     </style>
 </head>
 <body>
@@ -252,275 +53,213 @@
     <div class="ikat-header-strip"></div>
 
     <header>
-        <div class="logo-container">
+        <div style="display: flex; align-items: center; gap: 10px;">
             <div class="logo-badge">TS</div>
             <div>
                 <h2>Telangana Community Portal</h2>
-                <small style="color: var(--tg-gold);">తెలంగాణ సమాజ వికాస వేదిక</small>
+                <small style="color: var(--tg-gold);">తెలంగాణ సమాజ వికాస & వంశవృక్ష వేదిక</small>
             </div>
         </div>
         <nav>
-            <button id="nav-marketplace" class="active" onclick="showSection('marketplace')">Marketplace</button>
-            <button id="nav-signup" onclick="showSection('signup')">Subscribe / Join</button>
-            <button id="nav-profile" onclick="showSection('profile')">Member Profile</button>
+            <button id="nav-search" class="active" onclick="showSection('search')">Search Community</button>
+            <button id="nav-tree" onclick="showSection('tree')">Family Tree (వంశవృక్షం)</button>
+            <button id="nav-knowledge" onclick="showSection('knowledge')">Traditions & Knowledge</button>
+            <button id="nav-priest" onclick="showSection('priest')">Priest & Services</button>
+            <button id="nav-market" onclick="showSection('market')">Marketplace</button>
         </nav>
     </header>
 
     <div class="container">
-        
-        <div class="banner">
-            <h1>Unified Platform for All Communities of Telangana</h1>
-            <p>Promoting Telangana culture, authentic handlooms, products, and inclusive community support across all religions.</p>
-        </div>
 
-        <!-- 1. MARKETPLACE SECTION -->
-        <section id="sec-marketplace">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h2>Authentic Unique Telangana Products Marketplace</h2>
-                <button class="btn-gold" onclick="toggleSellForm()">+ Sell Your Telangana Product</button>
-            </div>
-
-            <!-- Sell Product Form -->
-            <div id="sell-form-card" class="card hidden">
-                <h2>List Item for Sale</h2>
-                <form id="sellForm" onsubmit="handleSellProduct(event)">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Product Title</label>
-                            <input type="text" id="prodTitle" placeholder="e.g., Original Pochampally Ikat Saree" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Category</label>
-                            <select id="prodCategory" required>
-                                <option value="Pochampally Handloom">Pochampally Handloom</option>
-                                <option value="Pembarthi Metal Craft">Pembarthi Metal Craft</option>
-                                <option value="Nirmal Toys & Paintings">Nirmal Toys & Paintings</option>
-                                <option value="Cheriyal Scroll Art">Cheriyal Scroll Art</option>
-                                <option value="Telangana Spices & Food">Telangana Spices & Food</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Price (₹)</label>
-                            <input type="number" id="prodPrice" placeholder="2500" required>
-                        </div>
+        <!-- 1. COMMUNITY SEARCH SECTION -->
+        <section id="sec-search">
+            <div class="card">
+                <h2>Search Community Members & Lineages</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Surname (ఇంటి పేరు)</label>
+                        <input type="text" id="srcSurname" placeholder="e.g., Rathod, Banoth, Vangara, Badavath">
                     </div>
                     <div class="form-group">
-                        <label>Description</label>
-                        <textarea id="prodDesc" rows="3" placeholder="Provide authentic product detail..." required></textarea>
+                        <label>Gotra / Sub-clan (గోత్రం / ఉపకులం)</label>
+                        <input type="text" id="srcGotra" placeholder="e.g., Bukya, Vadtya, Mood, Harithasa">
                     </div>
-                    <button type="submit" class="btn-primary">Post Listing</button>
-                </form>
-            </div>
-
-            <!-- Product Grid -->
-            <div class="product-grid" id="productGrid">
-                <!-- Sample Product Items -->
-                <div class="product-card">
-                    <div class="product-badge-graphic">Pochampally Silk</div>
-                    <div class="product-details">
-                        <div>
-                            <span class="tag">Handloom</span>
-                            <h3 style="margin-top: 5px;">Pure Pochampally Ikat Saree</h3>
-                            <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Authentic geometrical design directly woven by Bhoodan Pochampally artisans.</p>
-                        </div>
-                        <div>
-                            <div class="product-price">₹ 6,500</div>
-                            <button class="btn-primary" style="width: 100%;">Contact Seller</button>
-                        </div>
+                    <div class="form-group">
+                        <label>Native Place / Tanda (స్వగ్రామం / తాండా)</label>
+                        <input type="text" id="srcPlace" placeholder="e.g., Narsampet, Utnoor, Devarakonda">
+                    </div>
+                    <div class="form-group">
+                        <label>District</label>
+                        <select id="srcDistrict">
+                            <option value="">All Districts</option>
+                            <option value="Warangal">Warangal</option>
+                            <option value="Adilabad">Adilabad</option>
+                            <option value="Nalgonda">Nalgonda</option>
+                            <option value="Karimnagar">Karimnagar</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Khammam">Khammam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Religion</label>
+                        <select id="srcReligion">
+                            <option value="">All Religions</option>
+                            <option value="Hinduism">Hinduism</option>
+                            <option value="Islam">Islam</option>
+                            <option value="Christianity">Christianity</option>
+                            <option value="Sikhism">Sikhism</option>
+                        </select>
                     </div>
                 </div>
+                <button class="btn-primary" onclick="searchMembers()">Search Members</button>
 
-                <div class="product-card">
-                    <div class="product-badge-graphic">Pembarthi Brass</div>
-                    <div class="product-details">
-                        <div>
-                            <span class="tag">Metal Craft</span>
-                            <h3 style="margin-top: 5px;">Brass Peacock Wall Hanging</h3>
-                            <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Hand-crafted Pembarthi sheet metal brass peacock decorative piece.</p>
-                        </div>
-                        <div>
-                            <div class="product-price">₹ 3,200</div>
-                            <button class="btn-primary" style="width: 100%;">Contact Seller</button>
-                        </div>
+                <div class="results-grid" id="searchResults">
+                    <!-- Sample Found Member Card -->
+                    <div class="member-box">
+                        <h3 style="color: var(--tg-crimson);">Rathod Vijay Kumar</h3>
+                        <p><strong>Surname:</strong> Rathod | <strong>Gotra:</strong> Bukya</p>
+                        <p><strong>Caste/Community:</strong> Banjara / Sugali</p>
+                        <p><strong>Native Place:</strong> Utnoor Tanda, Adilabad</p>
+                        <button class="btn-gold" style="margin-top: 8px; width: 100%; font-size: 0.8rem;">Connect / View Lineage</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. SUBSCRIPTION / JOIN SECTION -->
-        <section id="sec-signup" class="hidden">
+        <!-- 2. FAMILY TREE SECTION -->
+        <section id="sec-tree" class="hidden">
             <div class="card">
-                <h2>Join / Subscribe to Telangana Community</h2>
-                <form onsubmit="handleSignup(event)">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Full Name</label>
-                            <input type="text" id="regName" placeholder="Full Name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" id="regEmail" placeholder="name@example.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <input type="password" id="regPassword" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Religion</label>
-                            <select id="regReligion" required>
-                                <option value="Hinduism">Hinduism</option>
-                                <option value="Islam">Islam</option>
-                                <option value="Christianity">Christianity</option>
-                                <option value="Sikhism">Sikhism</option>
-                                <option value="Buddhism/Jainism">Buddhism / Jainism</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Community / Caste Group</label>
-                            <input type="text" id="regCommunity" placeholder="e.g., Banjara, Padmasali, Reddy, Munnuru Kapu, Goud, etc." required>
-                        </div>
-                        <div class="form-group">
-                            <label>Telangana District</label>
-                            <select id="regDistrict" required>
-                                <option value="Hyderabad">Hyderabad</option>
-                                <option value="Warangal">Warangal</option>
-                                <option value="Karimnagar">Karimnagar</option>
-                                <option value="Nalgonda">Nalgonda</option>
-                                <option value="Khammam">Khammam</option>
-                                <option value="Nizamabad">Nizamabad</option>
-                                <option value="Adilabad">Adilabad</option>
-                                <option value="Mahbubnagar">Mahbubnagar</option>
-                                <option value="Other">Other District</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary" style="margin-top: 10px;">Complete Free Registration</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- 3. MEMBER PROFILE & SECURITY -->
-        <section id="sec-profile" class="hidden">
-            <div class="card">
-                <h2>Member Authentication & Profile</h2>
+                <h2>Community Family Tree Builder (వంశవృక్షం)</h2>
+                <p style="margin-bottom: 1rem;">Map your ancestors, generations, and family origins to preserve your community lineage.</p>
                 
-                <!-- Login Box if not authenticated -->
-                <div id="login-box">
-                    <p style="margin-bottom: 1rem;">Login to access member profile and security controls.</p>
-                    <form onsubmit="handleLogin(event)" class="form-grid">
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" id="loginEmail" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <input type="password" id="loginPassword" required>
-                        </div>
-                        <div class="form-group" style="justify-content: flex-end;">
-                            <button type="submit" class="btn-primary">Sign In</button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Active Profile Info -->
-                <div id="profile-details" class="hidden">
-                    <div style="background-color: #F7F9F9; padding: 1.5rem; border-radius: 6px; margin-bottom: 1.5rem;">
-                        <h3>Welcome Back, <span id="profName">Member</span></h3>
-                        <p><strong>District:</strong> <span id="profDistrict">Hyderabad</span></p>
-                        <p><strong>Community:</strong> <span id="profCommunity">Community</span></p>
-                        <p><strong>Subscription Status:</strong> <span class="tag">Active</span></p>
+                <form onsubmit="addFamilyMember(event)" class="form-grid">
+                    <div class="form-group">
+                        <label>Member Name</label>
+                        <input type="text" id="ftName" required placeholder="e.g., Laxman Naik">
                     </div>
+                    <div class="form-group">
+                        <label>Surname (ఇంటి పేరు)</label>
+                        <input type="text" id="ftSurname" required placeholder="Rathod">
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship</label>
+                        <select id="ftRelation" required>
+                            <option value="Grandfather">Grandfather / Great Ancestor</option>
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Sibling">Sibling</option>
+                            <option value="Child">Son / Daughter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Year / Era</label>
+                        <input type="number" id="ftYear" placeholder="e.g., 1952">
+                    </div>
+                    <div class="form-group" style="justify-content: flex-end;">
+                        <button type="submit" class="btn-primary">+ Add Family Member</button>
+                    </div>
+                </form>
 
-                    <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #EEE;">
-
-                    <h3>Change Password</h3>
-                    <form onsubmit="handleChangePassword(event)" style="margin-top: 1rem;">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Current Password</label>
-                                <input type="password" id="oldPass" required>
-                            </div>
-                            <div class="form-group">
-                                <label>New Password</label>
-                                <input type="password" id="newPass" required>
-                            </div>
+                <h3 style="margin-top: 1.5rem; color: var(--tg-teal);">Your Preserved Family Lineage</h3>
+                <div id="familyTreeList" style="margin-top: 10px;">
+                    <div class="tree-node">
+                        <div>
+                            <strong>Rathod Ramji Naik</strong> (Grandfather) - <em>Born 1938</em>
+                            <div style="font-size: 0.8rem; color: #555;">Native: Devarakonda | Lineage: Bukya Clan</div>
                         </div>
-                        <button type="submit" class="btn-primary">Update Password</button>
-                    </form>
+                        <span style="background: var(--tg-gold); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Ancestor Node #1</span>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- 3. TRADITIONAL KNOWLEDGE BASE SECTION -->
+        <section id="sec-knowledge" class="hidden">
+            <div class="card">
+                <h2>Telangana Heritage & Community Knowledge Base</h2>
+                <p style="margin-bottom: 1rem;">Explore age-old customs, gotra marriage exogamy rules, festivals (Bathukamma, Bonalu, Seetalay), and cultural practices.</p>
+
+                <div class="results-grid">
+                    <div class="member-box" style="border-left-color: var(--tg-gold);">
+                        <h3 style="color: var(--tg-crimson);">Gor Banjara Gotra Marriage Rules</h3>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">Marriages within the same Gotra (e.g., Bukya to Bukya) are traditionally prohibited as members share identical ancestral bloodlines. Alliance is established across different Gotras (e.g., Bukya to Banoth).</p>
+                    </div>
+                    <div class="member-box" style="border-left-color: var(--tg-gold);">
+                        <h3 style="color: var(--tg-crimson);">Dhadi Bhaat & Genealogy Records</h3>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">Historically, Dhadis served as community historians and knowledge experts, singing oral genealogies and preserving family trees during major community events.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRIEST & TRADITIONAL SERVICES SECTION -->
+        <section id="sec-priest" class="hidden">
+            <div class="card">
+                <h2>Community Priests, Gurus & Cultural Services</h2>
+                <p style="margin-bottom: 1rem;">Find and request services from authentic Pujaris, Dhadis, and ritual specialists within your community.</p>
+
+                <div class="results-grid">
+                    <div class="member-box">
+                        <h3>Pandit Sri Sharma Shastri</h3>
+                        <p><strong>Service:</strong> Telangana Traditional Pujas & Marriage Rituals</p>
+                        <p><strong>District:</strong> Warangal | <strong>Exp:</strong> 22 Years</p>
+                        <button class="btn-primary" style="margin-top: 10px; width: 100%;">Book Service / Contact</button>
+                    </div>
+                    <div class="member-box">
+                        <h3>Dhadi Sevak Naik</h3>
+                        <p><strong>Service:</strong> Traditional Dhadi Bhaat Recitation & Gotra Verification</p>
+                        <p><strong>District:</strong> Adilabad | <strong>Exp:</strong> 18 Years</p>
+                        <button class="btn-primary" style="margin-top: 10px; width: 100%;">Book Service / Contact</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MARKETPLACE -->
+        <section id="sec-market" class="hidden">
+            <div class="card">
+                <h2>Authentic Unique Telangana Marketplace</h2>
+                <p>Buy & sell authentic handlooms (Pochampally Ikat), Pembarthi metalware, Nirmal crafts, Cheriyal paintings, and regional spices directly from community members.</p>
             </div>
         </section>
 
     </div>
 
     <footer>
-        <p>© 2026 Telangana Community Unified Platform. Designed for inclusive growth across all districts and religions.</p>
+        <p>© 2026 Telangana Community Unified Platform. Preserving culture, lineage, and fraternity across all districts.</p>
     </footer>
 
     <script>
-        // SPA Section Toggling
-        function showSection(sectionId) {
-            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
-            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-            
-            document.getElementById('sec-' + sectionId).classList.remove('hidden');
-            document.getElementById('nav-' + sectionId).classList.add('active');
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById('sec-' + id).classList.remove('hidden');
+            document.getElementById('nav-' + id).classList.add('active');
         }
 
-        function toggleSellForm() {
-            document.getElementById('sell-form-card').classList.toggle('hidden');
+        function searchMembers() {
+            alert("Executing community search across Surnames, Gotras, Districts, and Sects...");
         }
 
-        // Handle Signup
-        function handleSignup(e) {
+        function addFamilyMember(e) {
             e.preventDefault();
-            alert('Membership Registered! You can now log in under the "Member Profile" tab.');
-            showSection('profile');
-        }
+            const name = document.getElementById('ftName').value;
+            const surname = document.getElementById('ftSurname').value;
+            const relation = document.getElementById('ftRelation').value;
+            const year = document.getElementById('ftYear').value;
 
-        // Handle Login Mock
-        function handleLogin(e) {
-            e.preventDefault();
-            document.getElementById('login-box').classList.add('hidden');
-            document.getElementById('profile-details').classList.remove('hidden');
-            document.getElementById('profName').innerText = document.getElementById('loginEmail').value.split('@')[0];
-        }
-
-        // Handle Change Password Mock
-        function handleChangePassword(e) {
-            e.preventDefault();
-            alert('Password updated successfully.');
-        }
-
-        // Handle Add Marketplace Product
-        function handleSellProduct(e) {
-            e.preventDefault();
-            const title = document.getElementById('prodTitle').value;
-            const price = document.getElementById('prodPrice').value;
-            const category = document.getElementById('prodCategory').value;
-            const desc = document.getElementById('prodDesc').value;
-
-            const grid = document.getElementById('productGrid');
-            const newCard = document.createElement('div');
-            newCard.className = 'product-card';
-            newCard.innerHTML = `
-                <div class="product-badge-graphic">${category}</div>
-                <div class="product-details">
-                    <div>
-                        <span class="tag">${category}</span>
-                        <h3 style="margin-top: 5px;">${title}</h3>
-                        <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">${desc}</p>
-                    </div>
-                    <div>
-                        <div class="product-price">₹ ${price}</div>
-                        <button class="btn-primary" style="width: 100%;">Contact Seller</button>
-                    </div>
+            const tree = document.getElementById('familyTreeList');
+            const item = document.createElement('div');
+            item.className = 'tree-node';
+            item.innerHTML = `
+                <div>
+                    <strong>${surname} ${name}</strong> (${relation}) - <em>Born ${year || 'N/A'}</em>
                 </div>
+                <span style="background: var(--tg-teal); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Member Node</span>
             `;
-            grid.prepend(newCard);
-            toggleSellForm();
-            alert('Your Telangana product has been listed successfully!');
+            tree.appendChild(item);
+            alert('Family member added to your community tree!');
         }
     </script>
 </body>
