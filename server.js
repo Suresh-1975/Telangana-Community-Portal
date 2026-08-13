@@ -43,10 +43,8 @@ app.post('/api/auth/signup', async (req, res) =>
     );
     const hashedPassword = await bcrypt.hash(password, 10);
     await pool.query(
-        'INSERT INTO users (full_name, email, password_hash, religion, community, district)
-        VALUES ($1, $2, $3, $4, $5, $6)',
-        [fullName, email, hashedPassword, religion, community, district]
-    );
+        'INSERT INTO users (full_name, email, password_hash, religion, community, district) VALUES ($1, $2, $3, $4, $5, $6)', 
+        [fullName, email, hashedPassword, religion, community, district]);
     res.status(201).json(
     {
         message: 'Registration successful!' 
